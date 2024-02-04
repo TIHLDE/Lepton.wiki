@@ -16,7 +16,8 @@ Det finnes mye god dokumentasjon, og et raskt google søk vil gi svar på mye. F
 Likevel så er Lepton en stor kodebase som har eksistert siden 2019. Videre har vi mange konvensjoner og egendefinerte klasser og funksjonaliteter som gjør at det er vanskelig å finne svar ved hjelp av ekstern dokumentasjon. Derfor har vi vår egen dokumentasjon. Ved å navigere i sidebaren vår kan du raskt finne frem til dokumentasjon for det du trenger hjelp til. Hvis du er ny, så anbefaler vi å lese dokumentasjonen i følgende rekkefølge:
 
 * [Intro til Django](https://github.com/TIHLDE/Lepton/wiki/Hva-er-Django%3F)
-
+* [Intro til ORM](https://github.com/TIHLDE/Lepton/wiki/Hva-er-ORM%3F)
+* [Intro til REST API](https://github.com/TIHLDE/Lepton/wiki/Hva-er-REST-API%3F)
 
 ***
 For at dokumentasjonen skal fungere optimalt, er det essensielt at medlemmer av Index oppdaterer dokumentasjonen kontinuerlig. Møter du på problemer som ikke er dokumentert, så skriv dokumentasjonen selv. Det er utrolig god læring i å skrive dokumentasjon.
