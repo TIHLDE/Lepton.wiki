@@ -1,4 +1,4 @@
-Django er et rammeverk som gjør det for oss som utviklere, lettere å utvikle et REST API. Dette vil si at vi kan benytte oss av innebygd funksjonalitet til å håndtere forespørsler fra frontend, og sende tilbake svar på disse forespørslene.
+Django er et rammeverk som gjør det for oss som utviklere, lettere å utvikle et REST API. Dette vil si at vi kan benytte oss av innebygd funksjonalitet til å håndtere forespørsler fra frontend, og sende tilbake svar på disse forespørslene. Merk at vi kun vil gå kort inn på hovedfunksjonaliteten her, og at dere må lese videre i resten av dokumentasjonen for mer info. 
 
 ## Er Django svart magi?
 Som ny utvikler i Django sitt økosystem så kan det virke som om django utøver magi. Dette er så klart ikke sant, men det er derimot mye kode og filer som kjører i bakgrunnen av Django som gjør at man kan utføre mye funksjonalitet med lite kode. På godt og vondt er dette noe som gjør Django til et kraftig verktøy, men som kan være forvirrende å forstå og lære.
@@ -15,4 +15,45 @@ app/
    ├─ apps.py
    ├─ urls.py
 ```
+
+Her ser man et enkelt eksempel på hvordan en app kan se ut. Merk at mappen på rotnivået "app" ikke er det som er appen vår. App er mappen som vi har resten av prosjektet inni. Her er det mappen "content" som er vår opprettede app. Det finnes flere mapper og filer i en app, men det kommer vi tilbake til senere i dokumentasjonen.
+
+### Models
+Vi starter med å se på mappen models. Her finner vi alle våre modeller. Vi bruker MySQL som database, og i MySQL har man et sett med tabeller. En modell er dermed en klasse som definerer strukturen til en tabell.
+
+```
+from django.db import models
+
+Class BaseModel(models.Model):
+    created_at = models.DateTimeField(auto_now_add=True, editable=False)
+    updated_at = models.DateTimeField(auto_now=True, editable=False)
+
+    class Meta:
+        abstract = True
+```
+
+Det vi ser her er vårt første eksempel på en klasse vi har laget selv. Som dere ser så arver BaseModel Django sin egen klasse Model. For at Django skal kunne bruke filen og klassen til å lage nye tabeller, må enhver klasse arve denne klassen. Denne klassen gjør at vi kan definere attributter som skal være en del av vår tabell. Som dere ser i dette eksempelet, så definerer vi to attributter, created_at og updated_at. Disse er definert som DateTimeField som vil si at de gir oss en dato og tid. De er også satt til å være automatisk satt til tid med auto_now_add og auto_now. I tillegg kan de ikke redigeres siden editable er satt til False.
+
+Class Meta er en klasse man plasserer inni klassen og som definerer meta data. Dette kan f.eks. være i hvilken rekkefølge instanser fra tabellen skal sorteres i, eller som vi ser her at klassen er abstrakt og skal dermed kun brukes som en foreldreklasse. Alle modeller vi bruker arver fra BaseModel.
+Eksempel:
+
+```
+class News(BaseModel):
+    title = models.CharField(max_length=200)
+    header = models.CharField(max_length=200)
+    creator = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.SET_NULL,
+        blank=True,
+        null=True,
+        related_name="created_news",
+    )
+    body = models.TextField()
+    ...
+```
+
+### Serializers
+
+
+
  
