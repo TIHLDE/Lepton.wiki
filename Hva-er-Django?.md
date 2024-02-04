@@ -53,7 +53,38 @@ class News(BaseModel):
 ```
 
 ### Serializers
+Vi går videre med å se på serializers. Django er et rammeverk der man koder med klasser og objekter. Dette vil si at når man skal hente ut en instans fra en tabell i databasen, vil man få tilbake denne instansen som et objekt av modellklassen. Men siden data som sendes over HTTP må sendes som JSON, må vi ha en måte å konvertere dataen fra objektform til JSON-form. Det er her serializers kommer inn.
 
+```
+class SimpleNewsSerializer(BaseModelSerializer):
+    class Meta:
+        model = News
+        fields = (
+            "id",
+            "created_at",
+            "updated_at",
+            "image",
+            "image_alt",
+            "title",
+            "header",
+        )
+```
+
+**Obs!** Her ser vi at klassen arver fra BaseModelSerializer. Dette fungerer likt som vi viste for models, men vi kommer tilbake til denne klassen mer detaljert senere.
+
+Her ser vi en klasse av typen serializer, som har en Meta klasse inni seg. For at serializern skal vite hvilken modell den skal validere dataen opp mot, må man definere modellen. Det som skjer da er at serializer vil sjekke om de definerte fieldsene er riktig basert på hvordan vi har definert modellen. Videre vil serializer returnere data i følgende JSON-format:
+
+```
+{
+  "id": "1",
+  "created_at": "2023-07-15 18:42:30",
+  "updated_at": "2023-07-15 18:45:00",
+  "image": "https://azure.blob/imageid",
+  "image_alt": "Nyhetsbilde",
+  "title": "Min nyhet",
+  "header": "Nyhet header"
+}
+```
 
 
  
