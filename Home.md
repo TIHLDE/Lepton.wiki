@@ -18,6 +18,7 @@ Likevel så er Lepton en stor kodebase som har eksistert siden 2019. Videre har 
 * [Intro til REST API](https://github.com/TIHLDE/Lepton/wiki/Hva-er-REST-API%3F)
 * [Intro til Django](https://github.com/TIHLDE/Lepton/wiki/Hva-er-Django%3F)
 * [Intro til ORM](https://github.com/TIHLDE/Lepton/wiki/Hva-er-ORM%3F)
+* [Modeller](https://github.com/TIHLDE/Lepton/wiki/Models)
 
 ***
 For at dokumentasjonen skal fungere optimalt, er det essensielt at medlemmer av Index oppdaterer dokumentasjonen kontinuerlig. Møter du på problemer som ikke er dokumentert, så skriv dokumentasjonen selv. Det er utrolig god læring i å skrive dokumentasjon.
