@@ -82,3 +82,13 @@ Til slutt har vi lagt til en fremmednøkkel for category. Dette vil si at vi kan
 Du kan lese mer om de ulike typene for Fields i [Django sin egen dokumentasjon](https://docs.djangoproject.com/en/5.0/topics/db/models/#fields).
 
 Ellers så er det et godt tips å se på eksisterende modeller for hjelp.
+
+## Meta
+
+Som dere nå trolig har lagt merke til så er det mulig å definere en egen klasse inni modellklassen som heter Meta. Det som skjer her er at man kan endre på hvordan feltene i modellen fungerer. Den vanligste grunnen til at vi bruker den er for å bestemme hvordan en liste med instanser skal sorteres.
+
+```python
+class Meta:
+        ordering = ("create_at",)
+```
+I dette eksempelet ser vi hvordan en liste av instanser vil bli sortert etter created_at tidspunkt. Hvis man skriver -created_at sorteres det i DESC, men uten - så er det ASC.
