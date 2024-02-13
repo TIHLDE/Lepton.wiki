@@ -57,7 +57,7 @@ class BasePermissionModel(models.Model):
         return self.has_read_permission(request)
 ```
 
-Denne modellen er den siste modellen, som i likhet med BaseModel må arves hver gang du oppretter en ny modell. Vårt rettighetssystem er bygget oppå denne modellen. Kort fortalt så sjekker denne modellen om en bruker er en del av en gruppe som har write og read access. Dette tilsier om en bruker har lov til å lage, oppdatere og slette en instans, og om brukeren kan lese instansen.
+Denne modellen er den siste modellen, som i likhet med BaseModel må arves hver gang du oppretter en ny modell. Vårt rettighetssystem er bygget oppå denne modellen. Kort fortalt så sjekker denne modellen om en bruker er en del av en gruppe som har write og read access. Dette tilsier om en bruker har lov til å lage, oppdatere og slette en instans, og om brukeren kan lese instansen. Du kan lese mer om rettighetssystemet [her](https://github.com/lepton/wiki).
 
 ### Eksempel
 ```python
@@ -68,3 +68,7 @@ class MyNewModel(BaseModel, BasePermissionModel):
     title = models.CharField(max_length=200)
     description = models.TextField(default="", blank=True)
 ```
+
+Her ser vi et eksempel på hvordan man kan opprette en ny modell som overkjører read_access og write_access fra BasePermissionModel. Nå må man være et medlem av TIHLDE (altså innlogget bruker) for å kunne se en eller flere instanser av denne tabellen, og man må være en del av admin-gruppa (HS og Index) for å lage, oppdatere, og slette en instans. 
+
+Videre så har vi lagt til en tittel, som er et CharField. Dette betyr at det må være en streng, og den kan være maks 200 bokstaver. Description derimot er et tekstfelt, og har dermed ingen begrensninger på hvor langt det kan være. Vi har satt default til "" og blank til True, som betyr at hvis feltet ikke fylles ut så lagres det som en tom streng.
