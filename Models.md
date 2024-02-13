@@ -14,3 +14,15 @@ class BaseModel(models.Model):
     class Meta:
         abstract = True
 ```
+
+Denne modellen gjør ikke noe mer spesielt enn å legge til to felter som holder kontroll over dato en instans av tabellen blir laget og når det oppdateres. Dette legges til i tabellen automatisk hver gang en instans opprettes eller oppdateres.
+
+### Optional Image (valgfritt bruk)
+```python
+class OptionalImage(models.Model):
+    image = models.URLField(max_length=600, null=True, blank=True)
+    image_alt = models.CharField(max_length=200, null=True, blank=True)
+
+    class Meta:
+        abstract = True
+```
