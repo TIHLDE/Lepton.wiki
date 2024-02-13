@@ -94,3 +94,12 @@ class Meta:
 I dette eksempelet ser vi hvordan en liste av instanser vil bli sortert etter created_at tidspunkt. Hvis man skriver -created_at sorteres det i DESC, men uten - så er det ASC.
 
 Du kan lese mer om de ulike valgene i [Django sin egen dokumentasjon](https://docs.djangoproject.com/en/5.0/ref/models/options/).
+
+## Representasjon
+I Python kan man definere hvordan et objekt av en klasse skal leses hvis man bruker str() metoden på objektet. I Django gjør vi det samme, så vi kan representere en instans i Django sitt eget admin panel.
+```python
+def __str__(self):
+    return f"{self.title} - starting {self.start_date} at {self.location}"
+```
+Dette gjør at vi vil se en instans av Event i Admin panelet som: "Låvefest - starting 2024-13-02 18:00:00+00:00 at Fremmo Gård
+**OBS!** Merk at denne metoden er utenfor Meta klassen.
