@@ -56,3 +56,15 @@ class BasePermissionModel(models.Model):
     def has_object_read_permission(self, request):
         return self.has_read_permission(request)
 ```
+
+Denne modellen er den siste modellen, som i likhet med BaseModel må arves hver gang du oppretter en ny modell. Vårt rettighetssystem er bygget oppå denne modellen. Kort fortalt så sjekker denne modellen om en bruker er en del av en gruppe som har write og read access. Dette tilsier om en bruker har lov til å lage, oppdatere og slette en instans, og om brukeren kan lese instansen.
+
+### Eksempel
+```python
+class MyNewModel(BaseModel, BasePermissionModel):
+    read_access = (Groups.TIHLDE,)
+    write_access = (*AdminGroup.admin(),)
+    
+    title = models.CharField(max_length=200)
+    description = models.TextField(default="", blank=True)
+```
