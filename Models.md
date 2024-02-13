@@ -92,3 +92,5 @@ class Meta:
         ordering = ("create_at",)
 ```
 I dette eksempelet ser vi hvordan en liste av instanser vil bli sortert etter created_at tidspunkt. Hvis man skriver -created_at sorteres det i DESC, men uten - så er det ASC.
+
+Du kan lese mer om de ulike valgene i [Django sin egen dokumentasjon](https://docs.djangoproject.com/en/5.0/ref/models/options/).
