@@ -101,5 +101,5 @@ I Python kan man definere hvordan et objekt av en klasse skal leses hvis man bru
 def __str__(self):
     return f"{self.title} - starting {self.start_date} at {self.location}"
 ```
-Dette gjør at vi vil se en instans av Event i Admin panelet som: "Låvefest - starting 2024-13-02 18:00:00+00:00 at Fremmo Gård
+Dette gjør at vi vil se en instans av Event i Admin panelet som: "Låvefest - starting 2024-13-02 18:00:00+00:00 at Fremmo Gård"
 **OBS!** Merk at denne metoden er utenfor Meta klassen.
