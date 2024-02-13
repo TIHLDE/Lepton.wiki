@@ -67,8 +67,18 @@ class MyNewModel(BaseModel, BasePermissionModel):
     
     title = models.CharField(max_length=200)
     description = models.TextField(default="", blank=True)
+
+    category = models.ForeignKey(
+        Category, blank=True, null=True, default=None, on_delete=models.SET_NULL
+    )
 ```
 
 Her ser vi et eksempel på hvordan man kan opprette en ny modell som overkjører read_access og write_access fra BasePermissionModel. Nå må man være et medlem av TIHLDE (altså innlogget bruker) for å kunne se en eller flere instanser av denne tabellen, og man må være en del av admin-gruppa (HS og Index) for å lage, oppdatere, og slette en instans. 
 
 Videre så har vi lagt til en tittel, som er et CharField. Dette betyr at det må være en streng, og den kan være maks 200 bokstaver. Description derimot er et tekstfelt, og har dermed ingen begrensninger på hvor langt det kan være. Vi har satt default til "" og blank til True, som betyr at hvis feltet ikke fylles ut så lagres det som en tom streng.
+
+Til slutt har vi lagt til en fremmednøkkel for category. Dette vil si at vi kan hente ut informasjon om en Category modell fra vår egen modell. Her har vi satt on_delete til models.SET_NULL, som vil si at hvis kategorien slettes, så setter feltet til NULL.
+
+Du kan lese mer om de ulike typene for Fields i [Django sin egen dokumentasjon](https://docs.djangoproject.com/en/5.0/topics/db/models/#fields).
+
+Ellers så er det et godt tips å se på eksisterende modeller for hjelp.
