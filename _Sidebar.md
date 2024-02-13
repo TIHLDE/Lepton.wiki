@@ -6,4 +6,4 @@
 * [Intro til ORM](https://github.com/TIHLDE/Lepton/wiki/Hva-er-ORM%3F)
 
 ## Core
-* 
+* [Modeller](https://github.com/TIHLDE/Lepton/wiki/Models)
