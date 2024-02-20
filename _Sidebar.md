@@ -7,3 +7,4 @@
 
 ## Core
 * [Modeller](https://github.com/TIHLDE/Lepton/wiki/Models)
+* [Filopplastning](https://github.com/TIHLDE/Lepton/wiki/Filopplastning)
