@@ -87,3 +87,77 @@ class MySerializer(serializers.ModelSerializer):
 Her ser vi hvordan vi kan definere at title skal være en SerializerMethodField. Dette vil si at vi kan lage en funksjon som må ha navnet get_<feltnavn>. Her kan vi returnere hva som skal vises. Så i vårt tilfelle returnerer vi at title skal returnere en streng med "Tittel:" i starten.
 
 
+## Ulike typer serializer
+Det vi har sett hittil er en serializer som blant annet sjekker id. Men hvis vi skal sende en POST request og lage en ny instans, så genereres id automatisk av databasen. Hvis vi da prøver å sende inn en body uten id, så vil serializern kaste en feil om at det mangler data. Derfor lager vi en egen serializer for hver type operasjon (retrieve, list, create, update) vi bruker. Når du ser rundt i kodebasen vår så vil du se at ikke alle gjør det, og at en del slår sammen update og create. Dette vil i mange tilfeller gå, men er dårlig kodestil og følger ikke vår konvensjon. Derfor er det viktig at dere gjør det på måten som vises nå.
+
+### Update
+```python
+from rest_framework import serializers
+
+class MyUpdateSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = MyModel
+        fields = (
+            "title",
+            "description"
+        )
+
+    def update(self, instance, validated_data):
+        # Utfør kode her hvis nødvendig
+        return super().update(instance, validated_data)
+```
+
+Her ser vi et eksempel på en Update serializer som blir brukt når det kommer inn PUT requests. Denne trenger ikke id, siden objektet blir sendt inn i viewsettet (dette kan leses om i dokumentasjonen om viewsets). Her ser vi også at det er definert en update metode. I de fleste tilfeller trenger man ikke å definere denne metoden siden den kjører automatisk. Men hvis det er noe som må endres på eller gjøres før man oppdaterer instansen i databasen må update metoden overkjøres. Men da er det viktig å huske på å returnere super-metoden til slutt. 
+
+Merk at validated_data er data som er validert (som beskrevet tidligere). Dette er alle feltene som har blitt validert.
+
+
+### Create
+```python
+from rest_framework import serializers
+
+class MyCreateSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = MyModel
+        fields = (
+            "title",
+            "description"
+        )
+
+    def create(self, validated_data):
+        # Utfør kode her hvis nødvendig
+        return super().create(validated_data)
+```
+
+Her ser vi et eksempel på en Create serializer. Dette funker likt som i update, bare at det ikke sendes med et objekt (instance i update), siden det ikke finnes noe enda.
+
+
+### List
+```python
+from rest_framework import serializers
+
+class MyListSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = MyModel
+        fields = (
+            "title",
+            "description"
+        )
+```
+Her ser vi et eksempel på en serializer for en GET request som skal liste opp flere instanser. Denne vil du at ikke skal ha så mye data, siden den henter mange instanser, og det er sjeldent at man trenger mye info for opplistning av instanser. Merk at det ikke er noe behov for noen create eller update metode her siden ingenting skal lages eller oppdateres. Denne er kun for å få ut hvilken JSON data som skal returneres som response.
+
+### Retrieve
+```python
+from rest_framework import serializers
+
+class MySerializer(serializers.ModelSerializer):
+    class Meta:
+        model = MyModel
+        fields = (
+            "title",
+            "description",
+            ...
+        )
+```
+Her ser vi et eksempel på en serializer for en GET request som skal liste opp detaljert info om en instans. Derfor er det vanlig her at man sender med mye mer data. Merk også at her gir man navnet til serializern ikke noe mer info, siden dette er vår default serializer.
+
