@@ -41,6 +41,49 @@ class MySerializer(serializers.ModelSerializer):
 
 Her ser vi et eksempel på hvordan man velger hvilken model vi skal bruke, og hvilke felter i modellen som skal valideres. Det er ikke alltid vi trenger å validere alle felter fra modellen, men det er viktig å vite at det er kun de spesifiserte feltene som kommer videre. Hvis du fyller inn en body til en POST request med "username" også, vil dette bli filtrert bort etter at den har kjørt gjennom serializern, fordi det ikke er en del av den validerte dataen.
 
- 
+## Utfylling av data fra fremmednøkkel
+Slik vi så i eksempelet over validerer data for utvalgte felter fra en modell. Men si vi har en fremmednøkkel til User modellen i vår modell. Da vil user feltet kun returnere id til User. 
+
+```python
+from rest_framework import serializers
+
+class MySerializer(serializers.ModelSerializer):
+    user = UserSerializer(many=False)
+
+    class Meta:
+        model = MyModel
+        fields = (
+            "id",
+            "title",
+            "description",
+            "user"
+        )
+```
+
+I dette tilfellet velger vi å spesifisere at feltet "user" skal hente data fra UserSerializer. Dette vil si at hvis UserSerializer har feltene user_id og first_name definert, vil vi få et JSON objekt med denne dataen.
+
+## Egendefinert felt
+Et annet vanlig eksempel er at man ønsker å velge selv hva som skal komme fra et felt. Et eksempel på dette er hvis vi vil at title skal legge ved "Tittel:" på starten av title.
+
+```python
+from rest_framework import serializers
+
+class MySerializer(serializers.ModelSerializer):
+    user = UserSerializer(many=False)
+    title = serializers.SerializerMethodField()
+
+    class Meta:
+        model = MyModel
+        fields = (
+            "id",
+            "title",
+            "description",
+            "user"
+        )
+
+    def get_title(self, obj):
+        return f"Tittel: {obj.title}"
+```
+Her ser vi hvordan vi kan definere at title skal være en SerializerMethodField. Dette vil si at vi kan lage en funksjon som må ha navnet get_<feltnavn>. Her kan vi returnere hva som skal vises. Så i vårt tilfelle returnerer vi at title skal returnere en streng med "Tittel:" i starten.
 
 
