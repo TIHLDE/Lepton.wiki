@@ -7,4 +7,7 @@
 
 ## Core
 * [Modeller](https://github.com/TIHLDE/Lepton/wiki/Models)
+* [Serializere](https://github.com/TIHLDE/Lepton/wiki/Serializers)
+
+## Utvidelser
 * [Filopplastning](https://github.com/TIHLDE/Lepton/wiki/Filopplastning)
