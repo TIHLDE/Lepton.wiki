@@ -58,4 +58,8 @@ class MyViewSet(BaseViewSet, ActionMixin):
     queryset = MyModel.objects.all()
     pagination_class = BasePagination
 ```
-Her ser vi hvordan vi setter opp et viewset.
+Her ser vi hvordan vi setter opp et viewset:
+
+* serializer_class: Her sender vi inn hvilke serializer vi vil bruke som default. Ønsker man å gjøre dette valget dynamisk basert på vilkår kan man bruke metoden get_serializer(self). Ethvert viewset må ha enten serializer definert som variabel eller en metode som returnerer viewsetet.
+* permission_classes: Her ser vi at vi setter inn vår egendefinerte permission class. Denne MÅ være med, og en forklaring på hvorfor kan du lese om i egen dokumentasjon om rettighetssystemet.
+* queryset: 
